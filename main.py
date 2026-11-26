@@ -22,6 +22,14 @@ def main() -> int:
     os.makedirs("/output", exist_ok=True)
     with open("/output/entry.txt", "w", encoding="utf-8", newline="") as f:
         f.write(WORD)
+    # Read the output back: the gate accepts 1-30 UTF-8 characters, not
+    # only whitespace, so refuse to report success unless the file on
+    # disk is exactly the word we meant to enter.
+    with open("/output/entry.txt", "r", encoding="utf-8", newline="") as f:
+        written = f.read()
+    if written != WORD:
+        print(f"entry.txt mismatch: wrote {WORD!r}, read back {written!r}")
+        return 1
     return 0
 
 
